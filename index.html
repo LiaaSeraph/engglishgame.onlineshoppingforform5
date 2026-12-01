@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Shopper Bros: Form 5 English Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mario-sky: #5c94fc;
+      --mario-red: #e52521;
+      --mario-green: #43b047;
+      --mario-yellow: #fbd000;
+      --mario-brown: #c84c0c;
+      --mario-dark: #1e1b18;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background-color: var(--mario-sky);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.9) 28px, transparent 29px),
+        radial-gradient(circle at 19% 18%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.9) 36px, transparent 37px),
+        radial-gradient(circle at 24% 20%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.9) 26px, transparent 27px),
+        radial-gradient(circle at 78% 14%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.85) 24px, transparent 25px),
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.85) 32px, transparent 33px),
+        radial-gradient(circle at 86% 14%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.85) 22px, transparent 23px);
+      min-height: 100vh;
+      padding-bottom: 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    /* Classic Brick & Ground Floor */
+    .mario-ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: repeating-linear-gradient(
+        90deg,
+        #c84c0c 0px,
+        #c84c0c 30px,
+        #1e1b18 30px,
+        #1e1b18 34px
+      );
+      border-top: 8px solid #43b047;
+      box-shadow: inset 0 4px 0 #80d010;
+      z-index: 40;
+    }
+
+    /* Retro Arcade Card Box */
+    .arcade-box {
+      background: #fffdf5;
+      border: 4px solid #1e1b18;
+      box-shadow: 8px 8px 0px #1e1b18;
+    }
+
+    /* Mystery ? Block */
+    .mystery-block {
+      background: #fbd000;
+      border: 4px solid #1e1b18;
+      box-shadow: inset -4px -4px 0px #d99b00, inset 4px 4px 0px #fff394, 4px 4px 0px #1e1b18;
+      color: #1e1b18;
+    }
+
+    /* Character Selection Cards */
+    .char-card {
+      background: #ffffff;
+      border: 3px solid #1e1b18;
+      box-shadow: 3px 3px 0px #1e1b18;
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+    }
+    .char-card:hover {
+      transform: translateY(-2px);
+      background: #fef9c3;
+    }
+    .char-card.selected {
+      background: #fde047;
+      border-color: #e52521;
+      box-shadow: 0 0 0 3px #e52521, 4px 4px 0px #1e1b18;
+      transform: translateY(-2px);
+    }
+
+    /* 3D Arcade Buttons */
+    .btn-mario-red {
+      background: #e52521;
+      color: #ffffff;
+      border: 4px solid #1e1b18;
+      box-shadow: inset -4px -4px 0px #9e1310, inset 4px 4px 0px #ff6b68, 4px 4px 0px #1e1b18;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-mario-red:hover:not(:disabled) {
+      background: #f22e2a;
+      transform: translate(-1px, -1px);
+      box-shadow: inset -4px -4px 0px #9e1310, inset 4px 4px 0px #ff6b68, 5px 5px 0px #1e1b18;
+    }
+    .btn-mario-red:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: inset -2px -2px 0px #9e1310, 1px 1px 0px #1e1b18;
+    }
+
+    .btn-mario-green {
+      background: #43b047;
+      color: #ffffff;
+      border: 4px solid #1e1b18;
+      box-shadow: inset -4px -4px 0px #27732a, inset 4px 4px 0px #7be37f, 4px 4px 0px #1e1b18;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-mario-green:hover:not(:disabled) {
+      background: #4cc451;
+      transform: translate(-1px, -1px);
+      box-shadow: inset -4px -4px 0px #27732a, inset 4px 4px 0px #7be37f, 5px 5px 0px #1e1b18;
+    }
+    .btn-mario-green:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: inset -2px -2px 0px #27732a, 1px 1px 0px #1e1b18;
+    }
+
+    .option-block {
+      background: #ffffff;
+      border: 3px solid #1e1b18;
+      box-shadow: 4px 4px 0px #1e1b18;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .option-block:hover:not(:disabled) {
+      background: #fff7cc;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #1e1b18;
+    }
+
+    @keyframes bounceCoin {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .coin-bounce {
+      display: inline-block;
+      animation: bounceCoin 1.2s infinite ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* ==================== COIN POP-UP ANIMATION ==================== */
+    @keyframes marioCoinPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 30px) scale(0.4) rotateY(0deg);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -60px) scale(1.25) rotateY(180deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translate(-50%, -115px) scale(1.1) rotateY(540deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -170px) scale(0.9) rotateY(720deg);
+      }
+    }
+
+    .coin-popup-overlay {
+      position: fixed;
+      top: 48%;
+      left: 50%;
+      z-index: 9999;
+      pointer-events: none;
+      animation: marioCoinPop 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .mario-gold-coin {
+      width: 68px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff6a9, #fbd000 55%, #d99b00 100%);
+      border: 4px solid #1e1b18;
+      box-shadow: 0 8px 0 #1e1b18, inset 0 0 0 5px #ffe552;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .mario-gold-coin-inner {
+      width: 14px;
+      height: 44px;
+      background: #d99b00;
+      border: 3px solid #1e1b18;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="text-stone-900 flex items-center justify-center p-4 md:p-6">
+
+  <!-- Container for Floating Mario Coin Pop-ups -->
+  <div id="coin-popup-container"></div>
+
+  <div class="w-full max-w-3xl relative z-10">
+    <!-- ==================== TOP ARCADE HUD ==================== -->
+    <header class="arcade-box rounded-2xl p-3.5 md:px-6 mb-5 flex flex-wrap items-center justify-between gap-3 bg-[#1e1b18] text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl mystery-block flex items-center justify-center pixel-font text-lg font-bold">
+          ?
+        </div>
+        <div>
+          <h1 class="pixel-font text-xs md:text-sm text-[#fbd000] tracking-wide">
+            SUPER SHOPPER QUEST
+          </h1>
+          <p class="text-xs font-bold text-sky-300 mt-0.5">
+            WORLD 5 • ONLINE SHOPPING ENGLISH
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Sound & Mario BGM Toggle Button -->
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-900 border-2 border-white font-extrabold text-xs flex items-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#000]"
+          title="Toggle Mario Music & Coin SFX"
+        >
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="pixel-font text-[9px]">BGM ON</span>
+        </button>
+
+        <!-- Live Player HUD with Selected Character Avatar -->
+        <div id="header-player-badge" class="hidden flex-wrap items-center gap-2.5 bg-stone-800 border-2 border-stone-600 px-3 py-1.5 rounded-xl">
+          <div id="hud-avatar-box" class="w-9 h-9 rounded-lg bg-sky-200 border-2 border-white flex items-center justify-center overflow-hidden shrink-0"></div>
+          <div>
+            <div class="text-[10px] font-bold text-stone-400 uppercase">PLAYER</div>
+            <div id="display-username" class="text-xs font-extrabold text-white">Player 1</div>
+          </div>
+          <span class="h-6 w-[2px] bg-stone-600"></span>
+          <div>
+            <div class="text-[10px] font-bold text-stone-400 uppercase">CLASS</div>
+            <div id="display-class" class="text-xs font-extrabold text-amber-300">5 Ibnu Sina</div>
+          </div>
+          <span class="h-6 w-[2px] bg-stone-600"></span>
+          <div>
+            <div class="text-[10px] font-bold text-stone-400 uppercase">COINS</div>
+            <div id="display-score" class="text-xs font-extrabold text-emerald-400">🪙 000</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: PLAYER SELECT & LOGIN ==================== -->
+    <section id="login-screen" class="arcade-box rounded-3xl p-6 md:p-8">
+      <div class="text-center max-w-xl mx-auto mb-6">
+        <div class="inline-block px-3.5 py-1.5 rounded-lg bg-[#e52521] text-white border-2 border-stone-900 pixel-font text-[10px] mb-3 shadow-[3px_3px_0px_#1e1b18]">
+          1-UP FORM 5 CHALLENGE
+        </div>
+        <h2 class="pixel-font text-lg md:text-xl text-stone-900 leading-relaxed mb-2">
+          ONLINE SHOPPING ADVENTURE
+        </h2>
+        <p class="text-stone-700 text-sm md:text-base font-medium">
+          Choose your hero, enter your name & class, and clear all <strong>20 Stages</strong> with <strong>2 Hearts ❤️❤️</strong> per question!
+        </p>
+      </div>
+
+      <!-- Player Login, Pilihan Character & Pilihan Class Form -->
+      <form id="login-form" class="max-w-xl mx-auto space-y-5 bg-sky-100/90 p-5 md:p-6 rounded-2xl border-3 border-stone-900 shadow-[5px_5px_0px_#1e1b18]">
+        
+        <!-- 1. PILIHAN CHARACTER AVATAR -->
+        <div>
+          <label class="block pixel-font text-[10px] text-stone-900 mb-2.5">
+            1. PILIHAN CHARACTER (CHOOSE YOUR HERO):
+          </label>
+          <div id="character-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
+        </div>
+
+        <!-- 2. USERNAME & PILIHAN CLASS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="username-input" class="block pixel-font text-[10px] text-stone-900 mb-2">
+              2. PLAYER NAME:
+            </label>
+            <input
+              type="text"
+              id="username-input"
+              required
+              maxlength="20"
+              placeholder="e.g., SuperAmir"
+              class="w-full px-3.5 py-3 rounded-xl border-3 border-stone-900 bg-white focus:bg-amber-50 focus:outline-none text-stone-900 font-bold text-sm shadow-[3px_3px_0px_#1e1b18]"
+            />
+          </div>
+
+          <div>
+            <label for="class-select" class="block pixel-font text-[10px] text-stone-900 mb-2">
+              3. PILIHAN CLASS:
+            </label>
+            <select
+              id="class-select"
+              required
+              class="w-full px-3.5 py-3 rounded-xl border-3 border-stone-900 bg-white focus:bg-amber-50 focus:outline-none text-stone-900 font-bold text-sm shadow-[3px_3px_0px_#1e1b18] cursor-pointer"
+            >
+              <option value="" disabled selected>-- Select Class --</option>
+              <option value="5 Ibnu Sina">5 Ibnu Sina</option>
+              <option value="5 Ibnu Khaldun">5 Ibnu Khaldun</option>
+              <option value="5 Al Batani">5 Al Batani</option>
+              <option value="5 Al Jabir">5 Al Jabir</option>
+              <option value="5 Al Ghazalli">5 Al Ghazalli</option>
+              <option value="5 Ar Razzi">5 Ar Razzi</option>
+              <option value="5 Al Farabi">5 Al Farabi</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="login-error" class="text-xs font-bold text-rose-700 bg-rose-100 border-2 border-rose-600 px-3 py-2 rounded-lg hidden">
+          ⚠️ Please select a character, enter your username (min 2 letters), and choose your class!
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-4 px-6 rounded-xl btn-mario-green pixel-font text-xs md:text-sm tracking-wider flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <span>▶ PRESS START</span>
+        </button>
+      </form>
+
+      <!-- Top 3 Hall of Fame Preview -->
+      <div class="mt-7 pt-5 border-t-4 border-dashed border-stone-300 max-w-xl mx-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="pixel-font text-[10px] text-stone-700">🏆 TOP SHOPPERS</span>
+          <span class="text-xs font-extrabold text-indigo-700">HIGH SCORES</span>
+        </div>
+        <div id="login-leaderboard-preview" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: GAMEPLAY ==================== -->
+    <section id="quiz-screen" class="hidden arcade-box rounded-3xl p-5 md:p-8">
+      <!-- Stage & Hearts Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="question-counter" class="px-3 py-1.5 rounded-lg bg-[#e52521] text-white border-2 border-stone-900 pixel-font text-[10px] shadow-[2px_2px_0px_#1e1b18]">
+            STAGE 1-20
+          </span>
+          <span id="question-category" class="px-3 py-1.5 rounded-lg bg-amber-200 border-2 border-stone-900 text-stone-900 text-xs font-extrabold">
+            Vocabulary • Nouns
+          </span>
+        </div>
+
+        <!-- 2x Attempts Hearts -->
+        <div class="flex items-center gap-2 bg-stone-900 text-white px-3.5 py-1.5 rounded-xl border-2 border-stone-900">
+          <span class="pixel-font text-[9px] text-amber-300">LIVES:</span>
+          <div id="attempts-hearts" class="flex items-center gap-1 text-base">
+            <span>❤️</span><span>❤️</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coin Progress Bar -->
+      <div class="w-full h-4 bg-stone-200 rounded-full border-3 border-stone-900 overflow-hidden mb-6 p-0.5">
+        <div id="progress-bar" class="h-full bg-[#43b047] rounded-full transition-all duration-300" style="width: 5%"></div>
+      </div>
+
+      <!-- Question Quest Box -->
+      <div class="bg-sky-50 border-3 border-stone-900 rounded-2xl p-4 md:p-5 mb-6 shadow-[4px_4px_0px_#1e1b18]">
+        <p id="task-instruction" class="pixel-font text-[10px] text-indigo-700 mb-2.5">
+          HIT THE RIGHT ANSWER BLOCK:
+        </p>
+        <h3 id="question-text" class="text-lg md:text-xl font-bold text-stone-900 leading-relaxed">
+          Loading stage...
+        </h3>
+      </div>
+
+      <!-- Part 1: Multiple Choice Blocks -->
+      <div id="mcq-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6"></div>
+
+      <!-- Part 2: Fill-in-the-Blank Warp Pipe Input -->
+      <div id="fib-container" class="hidden mb-6">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            id="fib-input"
+            autocomplete="off"
+            placeholder="Type your answer here..."
+            class="flex-1 px-4 py-3.5 rounded-xl border-3 border-stone-900 bg-white focus:bg-amber-50 focus:outline-none text-base font-extrabold text-stone-900 shadow-[4px_4px_0px_#1e1b18]"
+          />
+          <button
+            type="button"
+            id="fib-submit-btn"
+            class="px-6 py-3.5 rounded-xl btn-mario-green pixel-font text-[11px] cursor-pointer"
+          >
+            SUBMIT ★
+          </button>
+        </div>
+        <p class="text-xs font-bold text-stone-600 mt-2.5">
+          🍄 Power-Up Tip: Check your spelling and verb tense before hitting Submit!
+        </p>
+      </div>
+
+      <!-- Instant Power-Up / Damage Feedback -->
+      <div id="feedback-box" class="hidden rounded-2xl p-4 mb-6 border-3 border-stone-900 shadow-[4px_4px_0px_#1e1b18]">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="text-2xl mt-0.5">🪙</div>
+          <div class="flex-1">
+            <h4 id="feedback-title" class="pixel-font text-xs leading-relaxed">1-UP!</h4>
+            <p id="feedback-message" class="text-xs md:text-sm font-semibold mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-4 border-dashed border-stone-300">
+        <span id="attempt-hint-text" class="text-xs font-extrabold text-stone-600">
+          Choose a block (2 attempts allowed).
+        </span>
+        <button
+          id="next-btn"
+          disabled
+          class="px-5 py-3 rounded-xl bg-stone-300 border-3 border-stone-500 text-stone-500 pixel-font text-[10px] cursor-not-allowed flex items-center gap-2"
+        >
+          <span>NEXT STAGE</span>
+          <span>▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: COURSE CLEAR & RANKING ==================== -->
+    <section id="results-screen" class="hidden arcade-box rounded-3xl p-6 md:p-8">
+      <div class="text-center mb-7">
+        <div id="result-avatar-box" class="inline-flex items-center justify-center w-20 h-20 rounded-2xl mystery-block p-2 mb-3 coin-bounce"></div>
+        <div class="pixel-font text-xs text-[#e52521] mb-1">COURSE CLEAR!</div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900">
+          Great Job, <span id="result-username" class="text-indigo-700">Player</span>!
+        </h2>
+        <div class="mt-1.5 flex items-center justify-center gap-2">
+          <span id="result-char-badge" class="inline-block px-3 py-1 rounded-full bg-rose-100 border-2 border-stone-900 text-xs font-extrabold text-rose-800">
+            Mario
+          </span>
+          <span id="result-class-badge" class="inline-block px-3 py-1 rounded-full bg-amber-300 border-2 border-stone-900 text-xs font-extrabold text-stone-900">
+            5 Ibnu Sina
+          </span>
+        </div>
+      </div>
+
+      <!-- Arcade Score Cards -->
+      <div class="grid grid-cols-3 gap-3 md:gap-4 mb-8">
+        <div class="bg-amber-100 border-3 border-stone-900 rounded-2xl p-3.5 text-center shadow-[4px_4px_0px_#1e1b18]">
+          <div class="pixel-font text-[9px] text-amber-900">COINS</div>
+          <div id="final-score" class="text-2xl md:text-3xl font-extrabold text-stone-900 mt-1">0</div>
+          <div class="text-[11px] font-bold text-amber-800">Max 200 🪙</div>
+        </div>
+        <div class="bg-emerald-100 border-3 border-stone-900 rounded-2xl p-3.5 text-center shadow-[4px_4px_0px_#1e1b18]">
+          <div class="pixel-font text-[9px] text-emerald-900">CLEARED</div>
+          <div id="final-correct" class="text-2xl md:text-3xl font-extrabold text-stone-900 mt-1">0/20</div>
+          <div id="final-accuracy" class="text-[11px] font-bold text-emerald-800">0% Rate</div>
+        </div>
+        <div class="bg-sky-100 border-3 border-stone-900 rounded-2xl p-3.5 text-center shadow-[4px_4px_0px_#1e1b18]">
+          <div class="pixel-font text-[9px] text-sky-900">WORLD RANK</div>
+          <div id="final-rank" class="text-2xl md:text-3xl font-extrabold text-stone-900 mt-1">#1</div>
+          <div id="total-players-count" class="text-[11px] font-bold text-sky-800">of 8 players</div>
+        </div>
+      </div>
+
+      <!-- Overall Leaderboard Table -->
+      <div class="mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="pixel-font text-xs text-stone-900 flex items-center gap-2">
+            <span>🏆</span> HALL OF FAME RANKING
+          </h3>
+          <span class="text-xs font-extrabold text-stone-600">All Form 5 Classes</span>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border-3 border-stone-900 bg-white shadow-[5px_5px_0px_#1e1b18]">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#1e1b18] text-amber-300 pixel-font text-[9px]">
+                <th class="py-3 px-3">RANK</th>
+                <th class="py-3 px-3">HERO & PLAYER</th>
+                <th class="py-3 px-3">CLASS</th>
+                <th class="py-3 px-3 text-center">CLEAR</th>
+                <th class="py-3 px-3 text-right">COINS</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body" class="divide-y-2 divide-stone-200 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stage-by-Stage Receipt -->
+      <div class="mb-7">
+        <h3 class="pixel-font text-xs text-stone-900 mb-3 flex items-center gap-2">
+          <span>📜</span> STAGE LOG & ANSWER REVIEW
+        </h3>
+        <div id="review-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Play Again Button -->
+      <button
+        id="play-again-btn"
+        class="w-full py-4 px-6 rounded-xl btn-mario-red pixel-font text-xs tracking-wider cursor-pointer"
+      >
+        🔄 PLAY AGAIN / NEXT STUDENT
+      </button>
+    </section>
+  </div>
+
+  <!-- Mario Brick Floor -->
+  <div class="mario-ground"></div>
+
+  <script>
+    // ==================== MARIO CHARACTER AVATARS (CUSTOM PIXEL/VECTOR SVGS) ====================
+    const MARIO_CHARACTERS = [
+      {
+        id: "mario",
+        name: "Mario",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect x="16" y="6" width="32" height="12" rx="4" fill="#e52521" stroke="#1e1b18" stroke-width="3"/>
+          <rect x="14" y="15" width="40" height="6" rx="2" fill="#e52521" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="32" cy="11" r="4" fill="#ffffff"/>
+          <text x="32" y="13.5" text-anchor="middle" font-size="7" font-weight="900" fill="#e52521" font-family="sans-serif">M</text>
+          <rect x="16" y="21" width="32" height="26" rx="8" fill="#ffcc99" stroke="#1e1b18" stroke-width="3"/>
+          <rect x="13" y="22" width="5" height="12" rx="2" fill="#5c2c06" stroke="#1e1b18" stroke-width="2.5"/>
+          <rect x="46" y="22" width="5" height="12" rx="2" fill="#5c2c06" stroke="#1e1b18" stroke-width="2.5"/>
+          <circle cx="25" cy="29" r="2.8" fill="#1e1b18"/>
+          <circle cx="39" cy="29" r="2.8" fill="#1e1b18"/>
+          <ellipse cx="32" cy="34" rx="6" ry="4.5" fill="#f7a87c" stroke="#1e1b18" stroke-width="2.5"/>
+          <path d="M20 40 Q26 37 32 40 Q38 37 44 40 Q42 45 32 43 Q22 45 20 40 Z" fill="#3b1d06" stroke="#1e1b18" stroke-width="2"/>
+          <rect x="18" y="47" width="28" height="13" rx="4" fill="#2563eb" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="24" cy="52" r="2.5" fill="#fbd000" stroke="#1e1b18" stroke-width="1.5"/>
+          <circle cx="40" cy="52" r="2.5" fill="#fbd000" stroke="#1e1b18" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: "luigi",
+        name: "Luigi",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect x="17" y="4" width="30" height="13" rx="4" fill="#43b047" stroke="#1e1b18" stroke-width="3"/>
+          <rect x="15" y="14" width="38" height="6" rx="2" fill="#43b047" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="32" cy="10" r="4" fill="#ffffff"/>
+          <text x="32" y="12.5" text-anchor="middle" font-size="7" font-weight="900" fill="#43b047" font-family="sans-serif">L</text>
+          <rect x="18" y="20" width="28" height="28" rx="9" fill="#ffcc99" stroke="#1e1b18" stroke-width="3"/>
+          <rect x="15" y="21" width="4.5" height="12" rx="2" fill="#4a2305" stroke="#1e1b18" stroke-width="2.5"/>
+          <rect x="44.5" y="21" width="4.5" height="12" rx="2" fill="#4a2305" stroke="#1e1b18" stroke-width="2.5"/>
+          <circle cx="26" cy="28" r="2.8" fill="#1e1b18"/>
+          <circle cx="38" cy="28" r="2.8" fill="#1e1b18"/>
+          <ellipse cx="32" cy="34" rx="5.5" ry="5" fill="#f7a87c" stroke="#1e1b18" stroke-width="2.5"/>
+          <path d="M21 41 Q32 38 43 41 Q40 45 32 44 Q24 45 21 41 Z" fill="#3b1d06" stroke="#1e1b18" stroke-width="2"/>
+          <rect x="19" y="48" width="26" height="12" rx="4" fill="#1d4ed8" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="25" cy="53" r="2.3" fill="#fbd000" stroke="#1e1b18" stroke-width="1.5"/>
+          <circle cx="39" cy="53" r="2.3" fill="#fbd000" stroke="#1e1b18" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: "peach",
+        name: "Peach",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <polygon points="22,15 25,6 32,12 39,6 42,15" fill="#fbd000" stroke="#1e1b18" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="12" r="1.8" fill="#e52521"/>
+          <path d="M14 26 Q12 44 18 52 L46 52 Q52 44 50 26 Q46 14 32 14 Q18 14 14 26 Z" fill="#facc15" stroke="#1e1b18" stroke-width="3"/>
+          <rect x="19" y="21" width="26" height="24" rx="9" fill="#ffd6b3" stroke="#1e1b18" stroke-width="2.8"/>
+          <circle cx="26" cy="30" r="2.6" fill="#2563eb"/>
+          <circle cx="38" cy="30" r="2.6" fill="#2563eb"/>
+          <circle cx="22" cy="35" r="2.5" fill="#fb7185" opacity="0.7"/>
+          <circle cx="42" cy="35" r="2.5" fill="#fb7185" opacity="0.7"/>
+          <path d="M29 38 Q32 41 35 38" stroke="#e11d48" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M17 46 L47 46 L51 60 L13 60 Z" fill="#f472b6" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="32" cy="52" r="3.5" fill="#38bdf8" stroke="#1e1b18" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: "toad",
+        name: "Toad",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="32" cy="21" rx="23" ry="16" fill="#ffffff" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="32" cy="17" r="6.5" fill="#e52521"/>
+          <circle cx="15" cy="22" r="4.5" fill="#e52521"/>
+          <circle cx="49" cy="22" r="4.5" fill="#e52521"/>
+          <rect x="19" y="29" width="26" height="19" rx="8" fill="#ffcc99" stroke="#1e1b18" stroke-width="3"/>
+          <ellipse cx="26" cy="36" rx="2.3" ry="3.5" fill="#1e1b18"/>
+          <ellipse cx="38" cy="36" rx="2.3" ry="3.5" fill="#1e1b18"/>
+          <path d="M28 42 Q32 46 36 42" stroke="#1e1b18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="18" y="48" width="28" height="12" rx="4" fill="#1d4ed8" stroke="#1e1b18" stroke-width="3"/>
+          <rect x="25" y="48" width="14" height="12" fill="#ffffff"/>
+          <line x1="25" y1="48" x2="25" y2="60" stroke="#fbd000" stroke-width="3"/>
+          <line x1="39" y1="48" x2="39" y2="60" stroke="#fbd000" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        id: "yoshi",
+        name: "Yoshi",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <polygon points="16,16 11,12 18,22" fill="#e52521" stroke="#1e1b18" stroke-width="2.5"/>
+          <polygon points="14,25 9,23 16,31" fill="#e52521" stroke="#1e1b18" stroke-width="2.5"/>
+          <circle cx="27" cy="19" r="8" fill="#ffffff" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="35" cy="19" r="8" fill="#ffffff" stroke="#1e1b18" stroke-width="3"/>
+          <ellipse cx="28" cy="19" rx="2.2" ry="3.5" fill="#1e1b18"/>
+          <ellipse cx="34" cy="19" rx="2.2" ry="3.5" fill="#1e1b18"/>
+          <ellipse cx="36" cy="34" rx="17" ry="13" fill="#43b047" stroke="#1e1b18" stroke-width="3"/>
+          <circle cx="41" cy="30" r="1.8" fill="#1e1b18"/>
+          <circle cx="46" cy="31" r="1.8" fill="#1e1b18"/>
+          <path d="M22 40 Q32 46 45 40" stroke="#1e1b18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="20" y="47" width="24" height="13" rx="5" fill="#ffffff" stroke="#1e1b18" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        id: "bowser",
+        name: "Bowser",
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M22 14 Q32 4 42 14" fill="#e52521" stroke="#1e1b18" stroke-width="3"/>
+          <polygon points="15,19 9,10 21,15" fill="#fef3c7" stroke="#1e1b18" stroke-width="2.5"/>
+          <polygon points="49,19 55,10 43,15" fill="#fef3c7" stroke="#1e1b18" stroke-width="2.5"/>
+          <rect x="15" y="16" width="34" height="22" rx="8" fill="#43b047" stroke="#1e1b18" stroke-width="3"/>
+          <line x1="20" y1="22" x2="29" y2="25" stroke="#e52521" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="44" y1="22" x2="35" y2="25" stroke="#e52521" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="25" cy="27" r="2.5" fill="#fbd000"/>
+          <circle cx="39" cy="27" r="2.5" fill="#fbd000"/>
+          <rect x="14" y="33" width="36" height="16" rx="8" fill="#f59e0b" stroke="#1e1b18" stroke-width="3"/>
+          <polygon points="21,44 24,39 27,44" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+          <polygon points="37,44 40,39 43,44" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+          <rect x="16" y="50" width="32" height="10" rx="3" fill="#1e1b18"/>
+          <circle cx="24" cy="55" r="2.2" fill="#e5e7eb"/>
+          <circle cx="32" cy="55" r="2.2" fill="#e5e7eb"/>
+          <circle cx="40" cy="55" r="2.2" fill="#e5e7eb"/>
+        </svg>`
+      }
+    ];
+
+    function getCharacterById(id) {
+      return MARIO_CHARACTERS.find((c) => c.id === id) || MARIO_CHARACTERS[0];
+    }
+
+    // ==================== 8-BIT MARIO AUDIO ENGINE (WEB AUDIO API) ====================
+    class RetroAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isMuted = false;
+        this.bgmTimer = null;
+        this.isPlayingBgm = false;
+        this.stepIndex = 0;
+
+        this.melody = [
+          { f: 659.25, d: 0.14 }, { f: 659.25, d: 0.14 }, { f: 0, d: 0.14 }, { f: 659.25, d: 0.14 },
+          { f: 0, d: 0.14 }, { f: 523.25, d: 0.14 }, { f: 659.25, d: 0.28 }, { f: 783.99, d: 0.28 },
+          { f: 0, d: 0.28 }, { f: 392.00, d: 0.28 }, { f: 0, d: 0.28 },
+          { f: 523.25, d: 0.22 }, { f: 0, d: 0.12 }, { f: 392.00, d: 0.22 }, { f: 0, d: 0.12 },
+          { f: 329.63, d: 0.22 }, { f: 0, d: 0.12 }, { f: 440.00, d: 0.18 }, { f: 493.88, d: 0.18 },
+          { f: 466.16, d: 0.14 }, { f: 440.00, d: 0.24 },
+          { f: 392.00, d: 0.18 }, { f: 659.25, d: 0.18 }, { f: 783.99, d: 0.18 }, { f: 880.00, d: 0.24 },
+          { f: 698.46, d: 0.14 }, { f: 783.99, d: 0.14 }, { f: 0, d: 0.14 }, { f: 659.25, d: 0.22 },
+          { f: 523.25, d: 0.14 }, { f: 587.33, d: 0.14 }, { f: 493.88, d: 0.28 }, { f: 0, d: 0.22 }
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playSelectBlip() {
+        if (this.isMuted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880.00, now + 0.04);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      playCoinSound() {
+        if (this.isMuted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(987.77, now);
+        osc.frequency.setValueAtTime(1318.51, now + 0.085);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.49);
+      }
+
+      playWrongSound() {
+        if (this.isMuted) return;
+        this.init();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.28);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      }
+
+      playWinFanfare() {
+        if (this.isMuted) return;
+        this.init();
+        const notes = [392.00, 523.25, 659.25, 783.99, 659.25, 1046.50];
+        const times = [0, 0.11, 0.22, 0.33, 0.48, 0.62];
+        const durations = [0.1, 0.1, 0.1, 0.13, 0.12, 0.45];
+
+        notes.forEach((freq, i) => {
+          const start = this.ctx.currentTime + times[i];
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.14, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + durations[i]);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + durations[i] + 0.01);
+        });
+      }
+
+      startBgm() {
+        this.init();
+        if (this.isPlayingBgm) return;
+        this.isPlayingBgm = true;
+        this.scheduleNextNote();
+      }
+
+      stopBgm() {
+        this.isPlayingBgm = false;
+        if (this.bgmTimer) {
+          clearTimeout(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      }
+
+      scheduleNextNote() {
+        if (!this.isPlayingBgm) return;
+        const note = this.melody[this.stepIndex % this.melody.length];
+        this.stepIndex++;
+
+        if (!this.isMuted && note.f > 0 && this.ctx) {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(note.f, now);
+          gain.gain.setValueAtTime(0.065, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + note.d * 0.9);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + note.d);
+        }
+
+        this.bgmTimer = setTimeout(() => {
+          this.scheduleNextNote();
+        }, note.d * 1050);
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        if (!this.isMuted && !this.isPlayingBgm) {
+          this.startBgm();
+        }
+        return this.isMuted;
+      }
+    }
+
+    const soundFX = new RetroAudioEngine();
+
+    const soundToggleBtn = document.getElementById("sound-toggle-btn");
+    const soundIcon = document.getElementById("sound-icon");
+    const soundLabel = document.getElementById("sound-label");
+
+    soundToggleBtn.addEventListener("click", () => {
+      const muted = soundFX.toggleMute();
+      soundIcon.textContent = muted ? "🔇" : "🔊";
+      soundLabel.textContent = muted ? "MUTED" : "BGM ON";
+      soundToggleBtn.classList.toggle("bg-stone-600", muted);
+      soundToggleBtn.classList.toggle("text-white", muted);
+      soundToggleBtn.classList.toggle("bg-amber-400", !muted);
+      soundToggleBtn.classList.toggle("text-stone-900", !muted);
+    });
+
+    // ==================== COIN POP-UP ANIMATION TRIGGER ====================
+    function triggerCoinPopup(pointsEarned) {
+      soundFX.playCoinSound();
+
+      const container = document.getElementById("coin-popup-container");
+      const popup = document.createElement("div");
+      popup.className = "coin-popup-overlay text-center select-none";
+      popup.innerHTML = `
+        <div class="mario-gold-coin">
+          <div class="mario-gold-coin-inner"></div>
+        </div>
+        <div class="mt-2 px-3 py-1 rounded-xl bg-[#1e1b18] text-[#fbd000] border-2 border-white pixel-font text-sm shadow-[4px_4px_0px_#000]">
+          +${pointsEarned} COINS!
+        </div>
+      `;
+
+      container.appendChild(popup);
+      setTimeout(() => {
+        popup.remove();
+      }, 1200);
+    }
+
+    // ==================== 20 FORM 5 ONLINE SHOPPING QUESTIONS ====================
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: "mcq",
+        category: "Vocabulary • Nouns",
+        question: "Before buying the wireless earbuds, Sarah read dozens of customer _______ to ensure the sound quality was worth the price.",
+        options: ["receipts", "reviews", "refunds", "catalogues"],
+        correctIndex: 1,
+        explanation: "'Reviews' are evaluations written by customers who have bought and used a product."
+      },
+      {
+        id: 2,
+        type: "mcq",
+        category: "Grammar • Conditionals",
+        question: "If you _______ the promo code at checkout, you will get a 20% discount on your entire order.",
+        options: ["apply", "applied", "will apply", "had applied"],
+        correctIndex: 0,
+        explanation: "First Conditional uses 'If + present simple (apply), will + base verb' for real future possibilities."
+      },
+      {
+        id: 3,
+        type: "mcq",
+        category: "Vocabulary • Verbs",
+        question: "The courier company will _______ your parcel to your doorstep between 9:00 AM and 5:00 PM tomorrow.",
+        options: ["dispatch", "browse", "purchase", "refund"],
+        correctIndex: 0,
+        explanation: "'Dispatch' means to send off a parcel or message to a destination."
+      },
+      {
+        id: 4,
+        type: "mcq",
+        category: "Grammar • Passive Voice",
+        question: "All online payments on this platform _______ using advanced encryption technology to protect buyers from fraud.",
+        options: ["process", "are processed", "were processing", "have processed"],
+        correctIndex: 1,
+        explanation: "Present Simple Passive ('are processed') is used because payments receive the action as a general fact."
+      },
+      {
+        id: 5,
+        type: "mcq",
+        category: "Vocabulary • Phrasal Verbs",
+        question: "I accidentally clicked 'Buy Now' instead of adding the jacket to my cart, so I had to _______ the order immediately.",
+        options: ["call off", "check out", "put off", "log out"],
+        correctIndex: 0,
+        explanation: "'Call off' means to cancel something that was planned or ordered."
+      },
+      {
+        id: 6,
+        type: "mcq",
+        category: "Grammar • Relative Pronouns",
+        question: "The seller _______ store received the highest rating this month is offering free shipping nationwide.",
+        options: ["who", "which", "whose", "whom"],
+        correctIndex: 2,
+        explanation: "'Whose' is the possessive relative pronoun showing that the store belongs to the seller."
+      },
+      {
+        id: 7,
+        type: "mcq",
+        category: "Vocabulary • Adjectives",
+        question: "Be careful when buying branded sneakers at unusually low prices; they might be _______ products.",
+        options: ["authentic", "counterfeit", "defective", "fragile"],
+        correctIndex: 1,
+        explanation: "'Counterfeit' means fake or made in exact imitation of a branded item to deceive buyers."
+      },
+      {
+        id: 8,
+        type: "mcq",
+        category: "Grammar • Modals of Advice",
+        question: "Shoppers _______ always check the return policy before purchasing clothing online in case the size does not fit.",
+        options: ["might", "could", "should", "would"],
+        correctIndex: 2,
+        explanation: "'Should' is used to give strong advice or recommendations to shoppers."
+      },
+      {
+        id: 9,
+        type: "mcq",
+        category: "Vocabulary • Idioms",
+        question: "During the 11.11 Mega Sale, many smart shoppers managed to _______ on electronics and home appliances.",
+        options: ["break the bank", "pay through the nose", "get a bargain", "cost an arm and a leg"],
+        correctIndex: 2,
+        explanation: "'Get a bargain' means to buy something for much less than its usual price."
+      },
+      {
+        id: 10,
+        type: "mcq",
+        category: "Grammar • Prepositions",
+        question: "The customer was disappointed because the smartwatch she received was completely different _______ the picture advertised.",
+        options: ["with", "from", "by", "to"],
+        correctIndex: 1,
+        explanation: "In standard English, 'different from' is the most accurate collocation when comparing two things."
+      },
+      {
+        id: 11,
+        type: "fib",
+        category: "Vocabulary • E-Commerce",
+        question: "Once you have finished selecting your items, click on the shopping _______ icon at the top right corner to proceed to payment.",
+        acceptedAnswers: ["cart", "basket"],
+        displayAnswer: "cart (or basket)",
+        explanation: "A 'shopping cart' (or 'basket') holds the items you plan to buy before checkout."
+      },
+      {
+        id: 12,
+        type: "fib",
+        category: "Grammar • Present Perfect",
+        question: "I _______ (wait) for my parcel for over two weeks, and the tracking status still hasn't updated!",
+        acceptedAnswers: ["have waited", "have been waiting"],
+        displayAnswer: "have waited / have been waiting",
+        explanation: "Use Present Perfect ('have waited' or 'have been waiting') for an action that started in the past and continues now."
+      },
+      {
+        id: 13,
+        type: "fib",
+        category: "Vocabulary • Refunds",
+        question: "Since the blender arrived with a cracked jar, the seller agreed to give me a full _______ once I returned the item.",
+        acceptedAnswers: ["refund"],
+        displayAnswer: "refund",
+        explanation: "A 'refund' is the repayment of money to a dissatisfied customer."
+      },
+      {
+        id: 14,
+        type: "fib",
+        category: "Grammar • Word Formation",
+        question: "Online _______ (convenient) is the main reason why teenagers prefer shopping on mobile apps rather than visiting physical malls.",
+        acceptedAnswers: ["convenience"],
+        displayAnswer: "convenience",
+        explanation: "A noun ('convenience') is needed after the adjective 'Online' to act as the subject of the sentence."
+      },
+      {
+        id: 15,
+        type: "fib",
+        category: "Vocabulary • Delivery",
+        question: "You can use the _______ number provided in your email to check the exact location of your delivery.",
+        acceptedAnswers: ["tracking"],
+        displayAnswer: "tracking",
+        explanation: "A 'tracking number' lets you monitor your parcel's journey in real time."
+      },
+      {
+        id: 16,
+        type: "fib",
+        category: "Grammar • Conjunctions",
+        question: "_______ the shipping fee was quite expensive, Amir still bought the limited-edition hoodie because it wasn't sold in Malaysia.",
+        acceptedAnswers: ["although", "though", "even though"],
+        displayAnswer: "Although",
+        explanation: "'Although' introduces a contrast between the expensive shipping fee and Amir's decision to buy."
+      },
+      {
+        id: 17,
+        type: "fib",
+        category: "Vocabulary • Online Security",
+        question: "Never share your one-time _______ (OTP) with anyone claiming to be a customer service agent.",
+        acceptedAnswers: ["password", "pin"],
+        displayAnswer: "password",
+        explanation: "OTP stands for One-Time Password, a security code used to verify online transactions."
+      },
+      {
+        id: 18,
+        type: "fib",
+        category: "Grammar • Gerunds",
+        question: "She avoided _______ (click) on the suspicious pop-up advertisement because she knew it could be a phishing scam.",
+        acceptedAnswers: ["clicking"],
+        displayAnswer: "clicking",
+        explanation: "The verb 'avoid' is always followed by a gerund (-ing form): 'avoided clicking'."
+      },
+      {
+        id: 19,
+        type: "fib",
+        category: "Vocabulary • Discounts",
+        question: "If you spend a minimum of RM50, you can claim a RM10 _______ to reduce your total bill.",
+        acceptedAnswers: ["voucher", "coupon"],
+        displayAnswer: "voucher (or coupon)",
+        explanation: "A 'voucher' or 'coupon' gives you a specific discount off your purchase."
+      },
+      {
+        id: 20,
+        type: "fib",
+        category: "Grammar • Reported Speech",
+        question: "The seller promised that he _______ (send) out the replacement item the following day.",
+        acceptedAnswers: ["would send"],
+        displayAnswer: "would send",
+        explanation: "In reported speech, 'will send' shifts back to 'would send' after the past tense verb 'promised'."
+      }
+    ];
+
+    // ==================== EXISTING PLAYERS ACROSS ALL 7 FORM 5 CLASSES ====================
+    const DEFAULT_LEADERBOARD = [
+      { username: "Aina_Star", studentClass: "5 Ibnu Sina", charId: "peach", score: 185, correct: 19 },
+      { username: "Marcus_88", studentClass: "5 Al Farabi", charId: "mario", score: 170, correct: 18 },
+      { username: "Kavita_Pro", studentClass: "5 Ibnu Khaldun", charId: "yoshi", score: 155, correct: 16 },
+      { username: "Haziq_Mario", studentClass: "5 Al Ghazalli", charId: "luigi", score: 145, correct: 15 },
+      { username: "Chloe_Lim", studentClass: "5 Al Batani", charId: "toad", score: 130, correct: 14 },
+      { username: "Danial_X", studentClass: "5 Ar Razzi", charId: "bowser", score: 115, correct: 13 },
+      { username: "Siti_Nur", studentClass: "5 Al Jabir", charId: "peach", score: 100, correct: 11 }
+    ];
+
+    // ==================== GAME STATE ====================
+    let selectedCharId = "mario";
+    let currentUser = "";
+    let currentClass = "";
+    let currentQuestionIdx = 0;
+    let score = 0;
+    let correctCount = 0;
+    let attemptsLeft = 2;
+    let questionResolved = false;
+    let userHistory = [];
+
+    function getLeaderboard() {
+      const saved = localStorage.getItem("mario_f5_shop_leaderboard_v3");
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          return [...DEFAULT_LEADERBOARD];
+        }
+      }
+      return [...DEFAULT_LEADERBOARD];
+    }
+
+    function saveScoreToLeaderboard(username, studentClass, charId, finalScore, finalCorrect) {
+      let board = getLeaderboard();
+      board = board.filter(
+        (entry) =>
+          !(entry.username.toLowerCase() === username.toLowerCase() && entry.studentClass === studentClass)
+      );
+      board.push({ username, studentClass, charId, score: finalScore, correct: finalCorrect });
+      board.sort((a, b) => b.score - a.score || b.correct - a.correct);
+      localStorage.setItem("mario_f5_shop_leaderboard_v3", JSON.stringify(board));
+      return board;
+    }
+
+    // ==================== DOM ELEMENTS ====================
+    const loginScreen = document.getElementById("login-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const characterGrid = document.getElementById("character-grid");
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username-input");
+    const classSelect = document.getElementById("class-select");
+    const loginError = document.getElementById("login-error");
+    const loginLeaderboardPreview = document.getElementById("login-leaderboard-preview");
+
+    const headerPlayerBadge = document.getElementById("header-player-badge");
+    const hudAvatarBox = document.getElementById("hud-avatar-box");
+    const displayUsername = document.getElementById("display-username");
+    const displayClass = document.getElementById("display-class");
+    const displayScore = document.getElementById("display-score");
+
+    const questionCounter = document.getElementById("question-counter");
+    const questionCategory = document.getElementById("question-category");
+    const attemptsHearts = document.getElementById("attempts-hearts");
+    const progressBar = document.getElementById("progress-bar");
+    const taskInstruction = document.getElementById("task-instruction");
+    const questionText = document.getElementById("question-text");
+
+    const mcqContainer = document.getElementById("mcq-container");
+    const fibContainer = document.getElementById("fib-container");
+    const fibInput = document.getElementById("fib-input");
+    const fibSubmitBtn = document.getElementById("fib-submit-btn");
+
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackIcon = document.getElementById("feedback-icon");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackMessage = document.getElementById("feedback-message");
+
+    const attemptHintText = document.getElementById("attempt-hint-text");
+    const nextBtn = document.getElementById("next-btn");
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ==================== RENDER PILIHAN CHARACTER GRID ====================
+    function renderCharacterSelection() {
+      characterGrid.innerHTML = MARIO_CHARACTERS.map(
+        (char) => `
+        <button
+          type="button"
+          data-char-id="${char.id}"
+          class="char-card ${char.id === selectedCharId ? "selected" : ""} rounded-2xl p-2.5 flex flex-col items-center justify-center cursor-pointer"
+        >
+          <div class="w-12 h-12 md:w-14 md:h-14 mb-1.5">${char.svg}</div>
+          <span class="text-[11px] font-extrabold text-stone-900 tracking-tight">${char.name}</span>
+        </button>
+      `
+      ).join("");
+
+      document.querySelectorAll(".char-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          selectedCharId = card.getAttribute("data-char-id");
+          soundFX.playSelectBlip();
+          renderCharacterSelection();
+        });
+      });
+    }
+
+    renderCharacterSelection();
+
+    // ==================== RENDER LOGIN TOP 3 ====================
+    function renderLoginPreview() {
+      const board = getLeaderboard().slice(0, 3);
+      const medals = ["🥇", "🥈", "🥉"];
+      loginLeaderboardPreview.innerHTML = board
+        .map((user, idx) => {
+          const charObj = getCharacterById(user.charId);
+          return `
+            <div class="flex items-center justify-between bg-amber-50 px-3.5 py-2 rounded-xl border-2 border-stone-900 shadow-[2px_2px_0px_#1e1b18]">
+              <div class="flex items-center gap-2.5">
+                <span class="text-base">${medals[idx] || "⭐"}</span>
+                <div class="w-8 h-8 rounded-lg bg-sky-100 border border-stone-900 p-0.5 shrink-0">
+                  ${charObj.svg}
+                </div>
+                <div>
+                  <div class="font-extrabold text-stone-900 text-xs">${escapeHtml(user.username)}</div>
+                  <div class="text-[10px] font-bold text-indigo-700">${escapeHtml(user.studentClass)}</div>
+                </div>
+              </div>
+              <span class="font-extrabold text-stone-900 text-xs bg-amber-300 px-2 py-0.5 rounded-md border border-stone-900">
+                🪙 ${user.score}
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    renderLoginPreview();
+
+    // ==================== START GAME ====================
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = usernameInput.value.trim();
+      const selectedClass = classSelect.value;
+
+      if (name.length < 2 || !selectedClass || !selectedCharId) {
+        loginError.classList.remove("hidden");
+        return;
+      }
+
+      loginError.classList.add("hidden");
+      currentUser = name;
+      currentClass = selectedClass;
+
+      soundFX.startBgm();
+      startGame();
+    });
+
+    function startGame() {
+      currentQuestionIdx = 0;
+      score = 0;
+      correctCount = 0;
+      userHistory = [];
+
+      const activeChar = getCharacterById(selectedCharId);
+      hudAvatarBox.innerHTML = activeChar.svg;
+      displayUsername.textContent = currentUser;
+      displayClass.textContent = currentClass;
+      updateScoreBadge();
+
+      loginScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      headerPlayerBadge.classList.remove("hidden");
+      headerPlayerBadge.classList.add("flex");
+
+      loadQuestion();
+    }
+
+    function updateScoreBadge() {
+      displayScore.textContent = `🪙 ${String(score).padStart(3, "0")}`;
+    }
+
+    function updateAttemptsUI() {
+      if (attemptsLeft === 2) {
+        attemptsHearts.innerHTML = `<span>❤️</span><span>❤️</span>`;
+      } else if (attemptsLeft === 1) {
+        attemptsHearts.innerHTML = `<span>❤️</span><span class="opacity-30">🖤</span>`;
+      } else {
+        attemptsHearts.innerHTML = `<span class="opacity-30">🖤</span><span class="opacity-30">🖤</span>`;
+      }
+    }
+
+    // ==================== LOAD STAGE ====================
+    function loadQuestion() {
+      const q = QUESTIONS[currentQuestionIdx];
+      attemptsLeft = 2;
+      questionResolved = false;
+
+      updateAttemptsUI();
+      questionCounter.textContent = `STAGE ${currentQuestionIdx + 1}/${QUESTIONS.length}`;
+      questionCategory.textContent = q.category;
+      progressBar.style.width = `${((currentQuestionIdx + 1) / QUESTIONS.length) * 100}%`;
+      questionText.textContent = q.question;
+
+      feedbackBox.classList.add("hidden");
+      lockNextButton();
+
+      if (q.type === "mcq") {
+        taskInstruction.textContent = "PART 1: HIT THE RIGHT ? BLOCK:";
+        attemptHintText.textContent = "You have 2 hearts ❤️❤️ for this stage.";
+        mcqContainer.classList.remove("hidden");
+        fibContainer.classList.add("hidden");
+
+        const letters = ["A", "B", "C", "D"];
+        mcqContainer.innerHTML = q.options
+          .map(
+            (opt, idx) => `
+            <button
+              type="button"
+              data-index="${idx}"
+              class="mcq-option-btn option-block group flex items-center gap-3.5 p-3.5 rounded-2xl text-left font-bold text-stone-900 cursor-pointer"
+            >
+              <span class="w-9 h-9 rounded-xl mystery-block pixel-font text-xs flex items-center justify-center shrink-0">
+                ${letters[idx]}
+              </span>
+              <span class="flex-1 text-sm md:text-base">${escapeHtml(opt)}</span>
+            </button>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll(".mcq-option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => handleMcqSelection(btn));
+        });
+      } else {
+        taskInstruction.textContent = "PART 2: WARP PIPE FILL-IN-THE-BLANK:";
+        attemptHintText.textContent = "Type your answer & press Submit (2 hearts ❤️❤️).";
+        mcqContainer.classList.add("hidden");
+        fibContainer.classList.remove("hidden");
+
+        fibInput.value = "";
+        fibInput.disabled = false;
+        fibInput.classList.remove("bg-emerald-100", "bg-rose-100", "text-emerald-900", "text-rose-900");
+        fibSubmitBtn.disabled = false;
+        fibSubmitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        setTimeout(() => fibInput.focus(), 50);
+      }
+    }
+
+    // ==================== HANDLE MCQ ====================
+    function handleMcqSelection(selectedBtn) {
+      if (questionResolved || selectedBtn.disabled) return;
+
+      const q = QUESTIONS[currentQuestionIdx];
+      const chosenIdx = parseInt(selectedBtn.getAttribute("data-index"), 10);
+      const isCorrect = chosenIdx === q.correctIndex;
+
+      if (isCorrect) {
+        const earned = attemptsLeft === 2 ? 10 : 5;
+        score += earned;
+        correctCount++;
+        updateScoreBadge();
+        questionResolved = true;
+
+        triggerCoinPopup(earned);
+
+        selectedBtn.style.backgroundColor = "#dcfce7";
+        selectedBtn.style.borderColor = "#15803d";
+
+        document.querySelectorAll(".mcq-option-btn").forEach((b) => (b.disabled = true));
+
+        showFeedback(
+          true,
+          `COIN GET! +${earned} 🪙`,
+          q.explanation
+        );
+
+        userHistory.push({
+          qNum: q.id,
+          question: q.question,
+          userAnswer: q.options[chosenIdx],
+          correctAnswer: q.options[q.correctIndex],
+          isCorrect: true,
+          attemptsUsed: attemptsLeft === 2 ? 1 : 2
+        });
+
+        unlockNextButton();
+      } else {
+        attemptsLeft--;
+        updateAttemptsUI();
+        soundFX.playWrongSound();
+
+        selectedBtn.disabled = true;
+        selectedBtn.style.backgroundColor = "#fee2e2";
+        selectedBtn.style.opacity = "0.65";
+        selectedBtn.classList.add("animate-shake");
+
+        if (attemptsLeft === 1) {
+          showFeedback(
+            "retry",
+            "OUCH! 1 HEART LEFT ❤️",
+            "Wrong block! Check the grammar or vocabulary clue and use your second heart!"
+          );
+          attemptHintText.textContent = "Last heart ❤️! Choose wisely.";
+        } else {
+          questionResolved = true;
+          document.querySelectorAll(".mcq-option-btn").forEach((btn) => {
+            btn.disabled = true;
+            const idx = parseInt(btn.getAttribute("data-index"), 10);
+            if (idx === q.correctIndex) {
+              btn.style.backgroundColor = "#dcfce7";
+              btn.style.borderColor = "#15803d";
+            }
+          });
+
+          showFeedback(
+            false,
+            `GAME OVER ON STAGE ${q.id}! Answer: ${q.options[q.correctIndex]}`,
+            q.explanation
+          );
+
+          userHistory.push({
+            qNum: q.id,
+            question: q.question,
+            userAnswer: q.options[chosenIdx],
+            correctAnswer: q.options[q.correctIndex],
+            isCorrect: false,
+            attemptsUsed: 2
+          });
+
+          unlockNextButton();
+        }
+      }
+    }
+
+    // ==================== HANDLE FILL-IN-THE-BLANK ====================
+    function handleFibSubmit() {
+      if (questionResolved) return;
+
+      const rawVal = fibInput.value.trim();
+      if (!rawVal) {
+        fibInput.classList.add("animate-shake");
+        setTimeout(() => fibInput.classList.remove("animate-shake"), 350);
+        return;
+      }
+
+      const q = QUESTIONS[currentQuestionIdx];
+      const normalizedUser = rawVal.toLowerCase().replace(/\s+/g, " ");
+      const isCorrect = q.acceptedAnswers.some(
+        (ans) => ans.toLowerCase() === normalizedUser
+      );
+
+      if (isCorrect) {
+        const earned = attemptsLeft === 2 ? 10 : 5;
+        score += earned;
+        correctCount++;
+        updateScoreBadge();
+        questionResolved = true;
+
+        triggerCoinPopup(earned);
+
+        fibInput.disabled = true;
+        fibSubmitBtn.disabled = true;
+        fibSubmitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        fibInput.classList.add("bg-emerald-100", "text-emerald-900");
+
+        showFeedback(
+          true,
+          `STAGE CLEAR! +${earned} 🪙`,
+          q.explanation
+        );
+
+        userHistory.push({
+          qNum: q.id,
+          question: q.question,
+          userAnswer: rawVal,
+          correctAnswer: q.displayAnswer,
+          isCorrect: true,
+          attemptsUsed: attemptsLeft === 2 ? 1 : 2
+        });
+
+        unlockNextButton();
+      } else {
+        attemptsLeft--;
+        updateAttemptsUI();
+        soundFX.playWrongSound();
+
+        fibInput.classList.add("animate-shake");
+        setTimeout(() => fibInput.classList.remove("animate-shake"), 350);
+
+        if (attemptsLeft === 1) {
+          showFeedback(
+            "retry",
+            "OUCH! 1 HEART LEFT ❤️",
+            `"${escapeHtml(rawVal)}" is incorrect. Check your spelling or grammar tense and try one more time!`
+          );
+          attemptHintText.textContent = "Last heart ❤️! Fix your answer and press Submit.";
+          fibInput.focus();
+          fibInput.select();
+        } else {
+          questionResolved = true;
+          fibInput.disabled = true;
+          fibSubmitBtn.disabled = true;
+          fibSubmitBtn.classList.add("opacity-50", "cursor-not-allowed");
+          fibInput.classList.add("bg-rose-100", "text-rose-900");
+
+          showFeedback(
+            false,
+            `OUT OF HEARTS! Answer: ${q.displayAnswer}`,
+            q.explanation
+          );
+
+          userHistory.push({
+            qNum: q.id,
+            question: q.question,
+            userAnswer: rawVal,
+            correctAnswer: q.displayAnswer,
+            isCorrect: false,
+            attemptsUsed: 2
+          });
+
+          unlockNextButton();
+        }
+      }
+    }
+
+    fibSubmitBtn.addEventListener("click", handleFibSubmit);
+    fibInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!questionResolved) {
+          handleFibSubmit();
+        } else if (!nextBtn.disabled) {
+          goToNextQuestion();
+        }
+      }
+    });
+
+    // ==================== FEEDBACK & STAGE CONTROLS ====================
+    function showFeedback(status, title, message) {
+      feedbackBox.classList.remove(
+        "hidden",
+        "bg-emerald-100", "text-emerald-950",
+        "bg-amber-100", "text-amber-950",
+        "bg-rose-100", "text-rose-950"
+      );
+
+      if (status === true) {
+        feedbackBox.classList.add("bg-emerald-100", "text-emerald-950");
+        feedbackIcon.textContent = "⭐";
+      } else if (status === "retry") {
+        feedbackBox.classList.add("bg-amber-100", "text-amber-950");
+        feedbackIcon.textContent = "🍄";
+      } else {
+        feedbackBox.classList.add("bg-rose-100", "text-rose-950");
+        feedbackIcon.textContent = "💥";
+      }
+
+      feedbackTitle.textContent = title;
+      feedbackMessage.innerHTML = message;
+    }
+
+    function lockNextButton() {
+      nextBtn.disabled = true;
+      nextBtn.className =
+        "px-5 py-3 rounded-xl bg-stone-300 border-3 border-stone-500 text-stone-500 pixel-font text-[10px] cursor-not-allowed flex items-center gap-2";
+      nextBtn.innerHTML =
+        currentQuestionIdx === QUESTIONS.length - 1
+          ? `<span>FINISH CASTLE</span><span>🚩</span>`
+          : `<span>NEXT STAGE</span><span>▶</span>`;
+    }
+
+    function unlockNextButton() {
+      nextBtn.disabled = false;
+      nextBtn.className =
+        "px-5 py-3 rounded-xl btn-mario-green pixel-font text-[10px] cursor-pointer flex items-center gap-2";
+      attemptHintText.textContent = "Warp pipe unlocked! Proceed to next stage.";
+    }
+
+    function goToNextQuestion() {
+      if (currentQuestionIdx < QUESTIONS.length - 1) {
+        currentQuestionIdx++;
+        loadQuestion();
+      } else {
+        showResultsScreen();
+      }
+    }
+
+    nextBtn.addEventListener("click", goToNextQuestion);
+
+    // ==================== COURSE CLEAR & LEADERBOARD ====================
+    function showResultsScreen() {
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      soundFX.stopBgm();
+      soundFX.playWinFanfare();
+
+      const activeChar = getCharacterById(selectedCharId);
+      const updatedBoard = saveScoreToLeaderboard(currentUser, currentClass, selectedCharId, score, correctCount);
+      const userRankIndex = updatedBoard.findIndex(
+        (u) =>
+          u.username.toLowerCase() === currentUser.toLowerCase() &&
+          u.studentClass === currentClass
+      );
+      const rankNumber = userRankIndex + 1;
+      const accuracy = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      document.getElementById("result-avatar-box").innerHTML = activeChar.svg;
+      document.getElementById("result-username").textContent = currentUser;
+      document.getElementById("result-char-badge").textContent = `⭐ ${activeChar.name}`;
+      document.getElementById("result-class-badge").textContent = `🏫 ${currentClass}`;
+      document.getElementById("final-score").textContent = score;
+      document.getElementById("final-correct").textContent = `${correctCount}/${QUESTIONS.length}`;
+      document.getElementById("final-accuracy").textContent = `${accuracy}% Clear`;
+      document.getElementById("final-rank").textContent = `#${rankNumber}`;
+      document.getElementById("total-players-count").textContent = `of ${updatedBoard.length} players`;
+
+      const leaderboardBody = document.getElementById("leaderboard-body");
+      leaderboardBody.innerHTML = updatedBoard
+        .map((player, idx) => {
+          const isMe =
+            player.username.toLowerCase() === currentUser.toLowerCase() &&
+            player.studentClass === currentClass;
+          const rankBadge =
+            idx === 0 ? "🥇 1st" : idx === 1 ? "🥈 2nd" : idx === 2 ? "🥉 3rd" : `#${idx + 1}`;
+          const pChar = getCharacterById(player.charId);
+          return `
+            <tr class="${isMe ? "bg-amber-100 font-extrabold" : "hover:bg-stone-50"}">
+              <td class="py-2.5 px-3 font-extrabold ${idx < 3 ? "text-amber-700" : "text-stone-600"}">
+                ${rankBadge}
+              </td>
+              <td class="py-2.5 px-3 text-stone-900 font-bold">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-lg bg-sky-100 border border-stone-900 p-0.5 shrink-0">
+                    ${pChar.svg}
+                  </div>
+                  <div>
+                    <div>
+                      ${escapeHtml(player.username)}
+                      ${isMe ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-[#e52521] text-white uppercase">YOU</span>' : ""}
+                    </div>
+                    <div class="text-[10px] font-semibold text-stone-500">${pChar.name}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 border border-stone-900 text-xs font-bold text-stone-800 whitespace-nowrap">
+                  ${escapeHtml(player.studentClass)}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-center font-bold text-stone-700">${player.correct}/20</td>
+              <td class="py-2.5 px-3 text-right font-extrabold text-stone-900">🪙 ${player.score}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = userHistory
+        .map(
+          (item) => `
+          <div class="p-3.5 rounded-xl border-2 border-stone-900 ${
+            item.isCorrect ? "bg-emerald-50" : "bg-rose-50"
+          } text-xs md:text-sm">
+            <div class="flex items-center justify-between font-extrabold mb-1">
+              <span class="text-stone-900">Stage ${item.qNum}</span>
+              <span class="${item.isCorrect ? "text-emerald-700" : "text-rose-700"}">
+                ${item.isCorrect ? `⭐ Cleared (${item.attemptsUsed === 1 ? "1st Heart" : "2nd Heart"})` : "💥 Missed"}
+              </span>
+            </div>
+            <p class="text-stone-700 text-xs font-medium mb-1.5">${escapeHtml(item.question)}</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
+              <span class="${item.isCorrect ? "text-emerald-800" : "text-rose-800"}">
+                Your answer: <strong>${escapeHtml(item.userAnswer)}</strong>
+              </span>
+              ${
+                !item.isCorrect
+                  ? `<span class="text-emerald-800">Correct answer: <strong>${escapeHtml(item.correctAnswer)}</strong></span>`
+                  : ""
+              }
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // ==================== PLAY AGAIN ====================
+    document.getElementById("play-again-btn").addEventListener("click", () => {
+      resultsScreen.classList.add("hidden");
+      headerPlayerBadge.classList.add("hidden");
+      headerPlayerBadge.classList.remove("flex");
+      loginScreen.classList.remove("hidden");
+      usernameInput.value = "";
+      classSelect.value = "";
+      renderLoginPreview();
+    });
+  </script>
+</body>
+</html>
